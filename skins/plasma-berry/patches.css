@@ -1,0 +1,75 @@
+/* ═══════════════════════════════════════════════════════════════
+ * 电浆果 · 午夜银河 — L3 patches (v1.3)
+ * UI 静态主题壳层：从界面正式稿 berry_ui_mock.html v0.1 移植。
+ * 锚点只用官方 data-slot / data-dsh-part 与稳定角色类子串
+ * (class*="sidebarCol" 等)，不依赖构建 hash 前缀。
+ * 颜色一律 var(--dsw-*) token（皮肤 L1 层供给，全部封存派生）。
+ * ═══════════════════════════════════════════════════════════════ */
+
+/* —— 背景视频层（v1.2 保留）—— */
+[data-dsh-skin-layer="background"] { background-color: #05040d; }
+[data-dsh-skin-layer="background"] video { filter: brightness(1.5) saturate(1.12); }
+@media (prefers-reduced-motion: reduce) {
+  [data-dsh-skin-layer="background"] video { display: none; }
+  [data-dsh-skin-layer="background"] {
+    background: url(assets/hero.png) center / cover no-repeat;
+    background-color: #05040d;
+  }
+}
+
+/* —— 基础（稿·基础层）—— */
+::selection { background: var(--dsw-alias-bg-multi-select); }
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-thumb {
+  background: var(--dsw-alias-scrollbar-bg-l2);
+  border-radius: 8px; border: 2px solid transparent; background-clip: content-box;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--dsw-alias-scrollbar-hover-l2); background-clip: content-box;
+}
+
+/* —— 侧栏：夜紫半透 + 模糊 + 右缘分隔线（稿 .sidebar）—— */
+[data-slot="sidebar"] {
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+}
+[data-slot="sidebar"] [class*="sidebarCol"],
+[data-slot="sidebar"] [class*="quietBars"] {
+  border-right: 1px solid var(--dsw-alias-border-l1);
+}
+
+/* —— 侧栏选中会话：左缘品红发光条（稿 .ses.on::before）—— */
+[data-slot="sidebar"] [class*="sessionRow"][class*="selected"] { position: relative; }
+[data-slot="sidebar"] [class*="sessionRow"][class*="selected"]::before {
+  content: ""; position: absolute; left: 2px; top: 8px; bottom: 8px; width: 2.5px;
+  border-radius: 2px; background: var(--dsw-specific-sidebar-nav-item-active-accent);
+  box-shadow: 0 0 8px var(--berry-metal);
+}
+
+/* —— 新会话按钮：电浆放电柔光（稿 .btn-new）—— */
+[data-slot="sidebar"] button[class*="newSession"] {
+  box-shadow: 0 0 18px var(--dsw-alias-button-primary-dimmed);
+}
+
+/* —— 会话头部：底部细线 + 模糊（稿 conversation.session.header）—— */
+[data-slot="conversation.session.header"] {
+  border-bottom: 1px solid var(--dsw-alias-border-l1);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+}
+
+/* —— 输入卡：边框 + 模糊 + 聚焦品红光环（稿 .card / .card:focus-within）—— */
+[data-slot="conversation.composer"] [class*="_card"] {
+  border: 1px solid var(--dsw-alias-border-l2);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+[data-slot="conversation.composer"] [class*="_card"]:focus-within {
+  border-color: var(--dsw-alias-brand-primary);
+  box-shadow: 0 0 0 3px var(--dsw-alias-button-primary-dimmed), var(--dsw-shadow-lv3);
+}
+
+/* —— 右详情列：夜紫半透 + 左缘分隔线（稿 details）—— */
+[data-slot="rightbar"] {
+  background: var(--dsw-specific-sidebar-fill);
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  border-left: 1px solid var(--dsw-alias-border-l1);
+}

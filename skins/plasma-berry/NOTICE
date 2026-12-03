@@ -1,0 +1,32 @@
+NOTICE — Plasma Berry · Midnight Galaxy (plasma-berry)
+=======================================================
+
+Copyright 2026 rikrun (电浆果企划 / Plasma Berry Project).
+All rights reserved except for the rights expressly granted under the
+CC BY-NC-ND 4.0 license reproduced in LICENSE.
+
+Provenance of every shipped asset
+---------------------------------
+
+- Character "电浆果 / Plasma Berry"
+  Original character created and owned by rikrun (电浆果企划). Not derived
+  from, and not similar by license to, any third-party character or work.
+
+- assets/cycle.mp4 (background video, 120 s loop)
+  Animated from source footage in the author's private material library
+  using the author's own AI pipeline (Krea image-to-video). No third-party
+  footage, music, or stock media was used.
+
+- assets/hero.png (reduced-motion poster, 3840x2304)
+  Derived from the author's own original chalk card artwork (text removed,
+  upscaled), composited with the same author-owned pipeline.
+
+- skin.json / skin.css / patches.css
+  Original authoring by rikrun. The color palette was sampled from the
+  author's own approved artwork (see README, "Palette").
+
+- preview/light.jpg, preview/dark.jpg
+  Screenshots of the skin running on DeepSeek Harness, captured by the
+  author. Identical bytes — this skin is dark-only.
+
+No file in this directory tree contains third-party copyrighted material.
